@@ -713,6 +713,14 @@ onUnmounted(() => { void stopScanner(); });
       </section>
     </main>
 
+    <footer class="site-footer">
+      <nav class="site-footer-links" aria-label="品牌链接">
+        <a href="https://koen.songyuankun.top/" target="_blank" rel="noopener noreferrer">个人页</a>
+        <span class="site-footer-sep" aria-hidden="true">·</span>
+        <a href="https://github.com/SongYuanKun" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </footer>
+
     <Tabbar v-model="activeTab">
       <TabbarItem name="home">入库</TabbarItem>
       <TabbarItem name="list">记录</TabbarItem>

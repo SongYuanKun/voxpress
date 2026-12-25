@@ -1,5 +1,7 @@
 # VoxPress
 
+By [任我坤（Koen）](https://koen.songyuankun.top) · [GitHub](https://github.com/SongYuanKun/voxpress)
+
 VoxPress is a mobile H5 express parcel intake assistant for small ecommerce/workshop warehouse workflows.
 
 Core MVP flow:
