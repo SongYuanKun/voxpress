@@ -3,32 +3,40 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: voxpress:latest
+    image: voxpress:gtr-audit-0d62409
     container_name: voxpress
     restart: unless-stopped
     env_file:
-      - .env
+    - .env
     environment:
-      - HOST=0.0.0.0
-      - PORT=3000
-      - REVERSE_PROXY=true
-      - TRUST_PROXY=${TRUST_PROXY:?Set TRUST_PROXY to the OpenResty source IP or CIDR}
-      - DB_PATH=/app/data/express.db
+      HOST: 0.0.0.0
+      PORT: '3000'
+      REVERSE_PROXY: 'true'
+      TRUST_PROXY: ${TRUST_PROXY:?Set TRUST_PROXY to the OpenResty source IP or CIDR}
+      DB_PATH: /app/data/express.db
+      TZ: Asia/Singapore
+      LANGUAGE: en_SG:en
     ports:
-      - "127.0.0.1:8086:3000"
+    - 127.0.0.1:8086:3000
     volumes:
-      - ./data:/app/data
-      - ./logs:/app/logs
-      - ./backups:/app/backups
+    - ./data:/app/data
+    - ./logs:/app/logs
+    - ./backups:/app/backups
+    - /usr/share/zoneinfo/Asia/Singapore:/etc/localtime:ro
+    - /etc/docker/container-timezone:/etc/timezone:ro
+    - /usr/share/zoneinfo/Asia/Singapore:/usr/share/zoneinfo/Asia/Singapore:ro
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:3000/api/health
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
     logging:
-      driver: "json-file"
+      driver: json-file
       options:
-        max-size: "10m"
-        max-file: "3"
-
+        max-size: 10m
+        max-file: '3'

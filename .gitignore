@@ -11,3 +11,4 @@ logs/*.log
 # Local Claude workspace state
 .claude/worktrees/
 .claude/settings.local.json
+backups/
