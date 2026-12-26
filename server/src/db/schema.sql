@@ -24,7 +24,6 @@ CREATE TABLE IF NOT EXISTS express_records (
 CREATE INDEX IF NOT EXISTS idx_tracking_number ON express_records(tracking_number);
 CREATE INDEX IF NOT EXISTS idx_status_created ON express_records(status, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_sync_status ON express_records(sync_status);
-CREATE INDEX IF NOT EXISTS idx_platform_order_note ON express_records(platform_order_note);
 
 CREATE TABLE IF NOT EXISTS express_record_items (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
